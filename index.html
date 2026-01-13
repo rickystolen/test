@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slider CSS Pro</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #0e0e0e;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* Contenedor */
+    .slider {
+      position: relative;
+      width: 36rem;
+      height: 20rem;
+      overflow: hidden;
+      border-radius: 1rem;
+      box-shadow: 20px 20px 20px rgba(0,0,0,.6);
+    }
+
+    /* Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      animation: fadeSlider 25s infinite;
+    }
+
+    /* Imágenes */
+    .s1 { background-image: url("1.jpg"); animation-delay: 0s; }
+    .s2 {ï¿½ background-image: url("2.jpg"); animation-delay: 5s; }
+    .s3 { background-image: url("3.jpg"); animation-delay: 10s; }
+    .s4 { background-image: url("4.jpg"); animation-delay: 15s; }
+    .s5 { background-image: url("5.jpg"); animation-delay: 20s; }
+
+    /* Animación */
+    @keyframes fadeSlider {
+      0%   { opacity: 0; }
+      10%  { opacity: 1; }
+      30%  { opacity: 1; }
+      40%  { opacity: 0; }
+      100% { opacity: 0; }
+    }
+
+    /* Pausa al pasar el mouse */
+    .slider:hover .slide {
+      animation-play-state: paused;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .slider {
+        width: 90%;
+        height: 14rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="slider">
+    <div class="slide s1"></div>
+    <div class="slide s2"></div>
+    <div class="slide s3"></div>
+    <div class="slide s4"></div>
+    <div class="slide s5"></div>
+  </div>
+
+</body>
+</html>
